@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Patient</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #200122, #6f0000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            letter-spacing: 1px;
+            color: #ff4b5c;
+        }
+
+        .select-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .form-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        label {
+            font-size: 14px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        select option {
+            color: black;
+        }
+
+        p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        strong {
+            color: #ffcccb;
+        }
+
+        .delete-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff0000, #990000);
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .delete-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255,0,0,0.4);
+        }
+
+        @media(max-width: 600px) {
+            .form-container, .select-box {
+                padding: 20px;
+            }
+        }
+        .home-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    transition:0.3s ease;
+}
+
+.home-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+    </style>
+</head>
+<body>
+
+<h2>🗑 Delete Patient</h2>
+<h5><a href="{% url 'home' %}" class="home-btn"> Back to Home</a></h5>
+<div class="select-box">
+    <form method="POST">
+        {% csrf_token %}
+        <label>Select Patient to Delete</label>
+        <select name="id" onchange="this.form.submit()">
+            <option value="">-- Select Patient --</option>
+            {% for pat in patients %}
+                <option value="{{ pat.patid }}"
+                {% if selected_patient and selected_patient.patid == pat.patid %}selected{% endif %}>
+                    {{ pat.patname }}
+                </option>
+            {% endfor %}
+        </select>
+        <input type="hidden" name="select_patient" value="1">
+    </form>
+</div>
+
+{% if selected_patient %}
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ selected_patient.patid }}">
+        <input type="hidden" name="delete" value="1">
+
+        <p>
+            ⚠ Are you sure you want to permanently delete  
+            <strong>{{ selected_patient.patname }}</strong>?
+        </p>
+
+        <button type="submit" class="delete-btn">
+            Yes, Delete Patient
+        </button>
+    </form>
+</div>
+{% endif %}
+
+
+</body>
+</html>

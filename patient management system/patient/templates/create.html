@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patient Registration</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 750px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(15px);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        color: #fff;
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 28px;
+        letter-spacing: 1px;
+        color: #ffffff;
+    }
+
+    label {
+        font-size: 14px;
+        font-weight: 500;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 18px;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        font-size: 14px;
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+        transition: 0.3s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+        color: #ddd;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        background: rgba(255,255,255,0.25);
+        box-shadow: 0 0 10px #00f2fe;
+    }
+
+    select option {
+        color: black;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        background: linear-gradient(135deg, #00f2fe, #4facfe);
+        color: white;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4);
+    }
+
+    /* Responsive */
+    @media(max-width: 600px) {
+        .container {
+            padding: 25px;
+        }
+    }
+    .home-btn{
+    display:inline-block;
+    margin-top:5px;
+    padding:10px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    transition:0.3s ease;
+}
+
+.home-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>🩺 Patient Registration Form</h2>
+<h5><a href="{% url 'home' %}" class="home-btn"> Back to Home</a></h5>
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Name</label>
+        <input type="text" name="patname" placeholder="Enter full name" required>
+
+        <label>Age</label>
+        <input type="number" name="patage" placeholder="Enter age" required>
+
+        <label>Gender</label>
+        <select name="patgender" required>
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+
+        <label>Address</label>
+        <textarea name="pataddress" rows="2" placeholder="Enter address" required></textarea>
+
+        <label>Phone</label>
+        <input type="text" name="patphone" placeholder="Enter phone number" required>
+
+        <label>Email</label>
+        <input type="email" name="patemail" placeholder="Enter email" required>
+
+        <label>Blood Group</label>
+        <input type="text" name="patbloodgroup" placeholder="A+, O-, B+" required>
+
+        <label>Disease</label>
+        <textarea name="patallergies" rows="2" placeholder="Enter Disease"></textarea>
+
+        <label>Current Medications</label>
+        <textarea name="patcurrentmedications" rows="2" placeholder="Current medications"></textarea>
+
+        <label>Last Visit Date</label>
+        <input type="date" name="patlastvisitdate" required>
+
+        <label>Next Visit Date</label>
+        <input type="date" name="patnextvisitdate">
+
+        <label>Status</label>
+        <input type="text" name="patstatus" placeholder="Active / Inactive" required>
+
+        <label>Bill Amount</label>
+        <input type="number" step="0.01" name="patbill" placeholder="Enter bill amount">
+
+        <button type="submit">Save Patient</button>
+    </form>
+    
+
+</div>
+
+</body>
+</html>

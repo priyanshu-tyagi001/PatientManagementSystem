@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Records</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #141E30, #243B55);
+            padding: 40px;
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1200px;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            padding: 12px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            font-size: 13px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        tr {
+            transition: 0.3s ease;
+        }
+
+        tbody tr:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.01);
+        }
+
+        .status-active {
+            color: #00ff95;
+            font-weight: bold;
+        }
+
+        .status-inactive {
+            color: #ff4b5c;
+            font-weight: bold;
+        }
+
+        .bill {
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .no-data {
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        /* Scrollbar styling */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .table-container::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .table-container::-webkit-scrollbar-thumb {
+            background: #00c6ff;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+        }
+        .home-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    transition:0.3s ease;
+}
+
+.home-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+    </style>
+</head>
+<body>
+
+<h2>📋 Patient Records Dashboard</h2>
+<h5><a href="{% url 'home' %}" class="home-btn">⬅ Back to Home</a>
+</h5>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Blood Group</th>
+                <th>Disease</th>
+                <th>Medications</th>
+                <th>Last Visit</th>
+                <th>Next Visit</th>
+                <th>Status</th>
+                <th>Bill</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for p in patients %}
+            <tr>
+                <td>{{ p.patid }}</td>
+                <td>{{ p.patname }}</td>
+                <td>{{ p.patage }}</td>
+                <td>{{ p.patgender }}</td>
+                <td>{{ p.pataddress }}</td>
+                <td>{{ p.patphone }}</td>
+                <td>{{ p.patemail }}</td>
+                <td>{{ p.patbloodgroup }}</td>
+                <td>{{ p.patallergies }}</td>
+                <td>{{ p.patcurrentmedications }}</td>
+                <td>{{ p.patlastvisitdate }}</td>
+                <td>{{ p.patnextvisitdate }}</td>
+                <td>
+                    {% if p.patstatus == "Active" %}
+                        <span class="status-active">● {{ p.patstatus }}</span>
+                    {% else %}
+                        <span class="status-inactive">● {{ p.patstatus }}</span>
+                    {% endif %}
+                </td>
+                <td class="bill">₹ {{ p.patbill }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="14" class="no-data">No patient records found.</td>
+            </tr>
+            
+            {% endfor %}
+        </tbody>
+    </table>
+    
+</div>
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Patient</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1f4037, #99f2c8);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .select-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-container {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 700px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        label {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 10px;
+            display: block;
+        }
+
+        select, input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        select option {
+            color: black;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            background: rgba(255,255,255,0.3);
+            box-shadow: 0 0 10px #00ffcc;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #00f260, #0575e6);
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        @media(max-width: 600px) {
+            .form-container, .select-box {
+                padding: 20px;
+            }
+        }
+        .home-btn{
+    display:inline-block;
+    margin-bottom:20px;
+    padding:10px 25px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:bold;
+    background:linear-gradient(135deg,#667eea,#764ba2);
+    color:white;
+    transition:0.3s ease;
+}
+
+.home-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+    </style>
+</head>
+<body>
+
+<h2>✏ Update Patient</h2>
+<h5><a href="{% url 'home' %}" class="home-btn"> Back to Home</a></h5>
+<!-- Patient Select -->
+<div class="select-box">
+    <form method="POST">
+        {% csrf_token %}
+        <label>Select Patient</label>
+        <select name="id" onchange="this.form.submit()">
+            <option value="">-- Select Patient --</option>
+            {% for pat in patients %}
+                <option value="{{ pat.patid }}" 
+                {% if selected_patient and selected_patient.patid == pat.patid %}selected{% endif %}>
+                    {{ pat.patname }}
+                </option>
+            {% endfor %}
+        </select>
+        <input type="hidden" name="select_patient" value="1">
+    </form>
+</div>
+
+{% if selected_patient %}
+<div class="form-container">
+    <form method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="id" value="{{ selected_patient.patid }}">
+        <input type="hidden" name="update" value="1">
+
+        <label>Name</label>
+        <input type="text" name="patname" value="{{ selected_patient.patname }}">
+
+        <label>Age</label>
+        <input type="number" name="patage" value="{{ selected_patient.patage }}">
+
+        <label>Gender</label>
+        <input type="text" name="patgender" value="{{ selected_patient.patgender }}">
+
+        <label>Address</label>
+        <textarea name="pataddress">{{ selected_patient.pataddress }}</textarea>
+
+        <label>Phone</label>
+        <input type="text" name="patphone" value="{{ selected_patient.patphone }}">
+
+        <label>Email</label>
+        <input type="email" name="patemail" value="{{ selected_patient.patemail }}">
+
+        <label>Blood Group</label>
+        <input type="text" name="patbloodgroup" value="{{ selected_patient.patbloodgroup }}">
+
+        <label>Disease</label>
+        <textarea name="patallergies">{{ selected_patient.patallergies }}</textarea>
+
+        <label>Current Medications</label>
+        <textarea name="patcurrentmedications">{{ selected_patient.patcurrentmedications }}</textarea>
+
+        <label>Last Visit Date</label>
+        <input type="date" name="patlastvisitdate" value="{{ selected_patient.patlastvisitdate|date:'Y-m-d' }}">
+
+        <label>Next Visit Date</label>
+        <input type="date" name="patnextvisitdate" value="{{ selected_patient.patnextvisitdate|date:'Y-m-d' }}">
+
+        <label>Status</label>
+        <input type="text" name="patstatus" value="{{ selected_patient.patstatus }}">
+
+        <label>Bill</label>
+        <input type="number" step="0.01" name="patbill" value="{{ selected_patient.patbill }}">
+
+        <button type="submit">Update Patient</button>
+    </form>
+</div>
+{% endif %}
+
+</body>
+</html>
